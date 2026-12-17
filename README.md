@@ -1,31 +1,45 @@
 # Engineering standards
 
-Use this checklist to take a ticket from an agreed outcome to a pull request that another engineer can verify. The running example is a daily sales report for a fictional store.
+[Circe Careers](https://circecareer.com) · [Run the example](https://github.com/circecareers/sample-engineering-projects) · [Careers](https://github.com/circecareers/careers)
 
-## Define the behavior
+A reviewer should be able to reproduce a change and explain what remains open. This guide follows a fictional store's daily sales report from ticket to handoff.
 
-Write down the user, the decision they need to make, and one observable result. For a store manager closing the day, “daily” needs a time zone and a rule for midnight.
+## Agree on an acceptance test
 
-> Given two consecutive UTC reports, an order placed at exactly midnight appears once, in the second report.
+A store manager wants the total for a single business day. The project lead and engineer first agree on the time zone and what happens at midnight.
 
-Confirm the time zone with the project lead. If the business uses local days, test both daylight saving transitions before shipping.
+> **Given** two consecutive UTC days, **when** a 700-cent sale arrives at midnight, **then** only the second report includes it.
 
-## Review the change
+The example uses UTC. If the store closes on local time, add cases for both daylight saving transitions before changing the reporting window.
 
-- [ ] Document the start and end of the reporting window. Include the start and exclude the end.
-- [ ] Run the example before and after the change. Record the failing case and the corrected totals.
-- [ ] Check an empty day, an order exactly on each boundary and two orders with the same timestamp.
-- [ ] Compare the sum of two adjacent reports with a single report over the combined period.
-- [ ] Remove customer identifiers, credentials and private screenshots from shared examples.
-- [ ] Explain how to revert the change and which reports would need to be regenerated.
+## Review the pull request
 
-## Leave a handoff
+| Check | Evidence to include |
+| --- | --- |
+| Boundaries | Show the first included instant and the first excluded instant. |
+| Completeness | Compare consecutive daily totals to the original ledger. |
+| Retry behavior | Replay an order with the same amount, then with a different amount. |
+| Privacy | Use synthetic fixtures and remove customer identifiers from logs and screenshots. |
+| Recovery | Explain how to revert the change and which reports need a rerun. |
+
+## Reproduce the result
+
+From the [sample repository](https://github.com/circecareers/sample-engineering-projects), run these commands with Python 3.9 or newer.
+
+```sh
+python3 -m unittest -v
+python3 ledger.py
+```
+
+The example splits 1,150 cents into 450 and 700. A repeated import preserves the total. A conflicting amount identifies order B for review.
+
+## Write a handoff
 
 | Field | Example |
 | --- | --- |
-| Decision | The sample store closes its books at 00:00 UTC. |
-| Evidence | The first day totals 450 cents. The next totals 700 cents. Both reports together match the 1,150-cent ledger. |
-| Open question | Should late refunds adjust the original day or the refund day? |
+| Decision | Report in UTC and exclude the next midnight. |
+| Verified | The two daily totals match the ledger. An empty day returns zero. |
+| Open question | Should refunds adjust the original day or the refund day? |
 | Next action | The project lead confirms the refund rule before the engineer adds refund cases. |
 
-Try the [reporting exercises](https://github.com/circecareers/sample-engineering-projects) or read how [Circe Careers](https://circecareer.com) organizes engineering pods.
+[How managed pods work](https://circecareer.com/#managed-pods) · [Organization](https://github.com/circecareers)
