@@ -1,0 +1,10 @@
+### Daily Shift Handoff — [YYYY-MM-DD, time and time zone]
+
+- **Ticket / Issue:** [Linear or Jira link]
+- **Pull Request:** [GitHub PR link and latest commit]
+- **Current Status:** [In progress / Ready for review / Blocked]
+- **What Passes:** [Test, environment and result. Example — the 24-hour invitation expiry test passes in CI.]
+- **What Is Still Failing / Remaining:** [Expected and actual behavior. Example — the original invitation still works after a resend.]
+- **Next Owner:** @[Backup engineer or Project Lead]
+- **Next Action:** [First step to take and how to verify it]
+- **Merge Hold Notes:** [What must happen before merge, or “None.” Example — hold until the resend test passes on staging.]
