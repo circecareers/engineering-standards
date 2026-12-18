@@ -4,6 +4,13 @@
 
 A reviewer should be able to reproduce a change and explain what remains open. This guide follows a fictional store's daily sales report from ticket to handoff.
 
+## Sprint and handoff templates
+
+- [Sprint acceptance brief](templates/SPRINT_BRIEF.md) — Before coding, agree on scope and a staging test with the client.
+- [Daily shift handoff](templates/SHIFT_HANDOFF.md) — At the end of a working block, record test results, blockers and the next owner.
+
+Copy the templates into the client’s private workspace before adding project details.
+
 ## Agree on an acceptance test
 
 A store manager wants the total for a single business day. The project lead and engineer first agree on the time zone and what happens at midnight.
